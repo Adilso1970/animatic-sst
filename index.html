@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate"/>
+  <meta http-equiv="Pragma" content="no-cache"/>
+  <meta http-equiv="Expires" content="0"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Animatic TTS - SST Controle de Terceirizados</title>
+  <style>
+    body, html {
+      margin: 0; padding: 0;
+      width: 100%; height: 100%;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      background: #0D47A1;
+      color: white;
+      text-align: center;
+    }
+    .slide {
+      position: absolute; top: 0; left: 0;
+      width: 100%; height: 100%;
+      display: none; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 2em; box-sizing: border-box;
+      background: linear-gradient(to bottom, #0D47A1, #1976D2);
+    }
+    .active { display: flex; }
+    .title { font-size: 2em; margin-bottom: 0.5em; }
+    .text { font-size: 1.2em; line-height: 1.5; margin: 0.5em 0; max-width: 800px; }
+    .contact { font-size: 1.2em; margin-top: 2em; }
+  </style>
+</head>
+<body>
+
+  <div id="slide0" class="slide active">
+    <div class="title">Prestação de Serviços<br>“Controle de Terceirizados” – SST</div>
+    <div class="text">
+      Oferecemos um serviço completo de Gestão e Controle de Terceirizados, focado em SST,
+      ideal para empresas contratantes que precisam garantir conformidade, segurança e eficiência
+      na supervisão de prestadoras de serviços terceirizados.
+    </div>
+  </div>
+
+  <div id="slide1" class="slide">
+    <div class="title">Objetivo</div>
+    <div class="text">Assegurar que todos os prestadores de serviço cumpram com prazos, normas internas, exigências legais e requisitos de SST.</div>
+    <div class="text">Fornecer relatórios claros e atualizados sobre o andamento das atividades terceirizadas, com ênfase nos indicadores de saúde e segurança.</div>
+    <div class="text">Reduzir riscos operacionais e garantir total transparência no relacionamento entre contratante e contratado.</div>
+  </div>
+
+  <div id="slide2" class="slide">
+    <div class="title">Escopo de Serviços</div>
+    <div class="text">Coleta de informações iniciais, registro e conferência manual, acompanhamento e monitoramento, e relatórios de feedback, conforme procedimentos de SST acordados.</div>
+  </div>
+
+  <div id="slide3" class="slide">
+    <div class="title">Facilidades e Benefícios</div>
+    <div class="text">Centralização das atividades, especialização em SST, economia de tempo, conformidade legal, redução de riscos, relatórios customizados e suporte dedicado.</div>
+  </div>
+
+  <div id="slide4" class="slide">
+    <div class="title">Metodologia de Trabalho</div>
+    <div class="text">Planejamento, coleta de dados, auditoria/visitas, relatórios e análises, revisão e melhoria contínua.</div>
+  </div>
+
+  <div id="slide5" class="slide">
+    <div class="title">Condições Comerciais</div>
+    <div class="text">Sob consulta: valores variam conforme escopo. Após definição, enviaremos proposta formal com cronograma e valores.</div>
+  </div>
+
+  <div id="slide6" class="slide">
+    <div class="title">Agende seu kick-off</div>
+    <div class="text">Para alinharmos objetivos, escopo, cronograma e responsabilidades.</div>
+    <div class="contact">✉️ adilso.perito@gmail.com | 📞 +55 19 9 8219 1688</div>
+  </div>
+
+  <script>
+    // Scripts for slide sequencing and TTS
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const texts = [
+      document.getElementById('slide0').innerText,
+      document.getElementById('slide1').innerText,
+      document.getElementById('slide2').innerText,
+      document.getElementById('slide3').innerText,
+      document.getElementById('slide4').innerText,
+      document.getElementById('slide5').innerText,
+      document.getElementById('slide6').innerText
+    ];
+    const durations = [5000, 8000, 8000, 8000, 8000, 6000, 10000];
+
+    let idx = 0;
+    const synth = window.speechSynthesis;
+
+    function speak(text) {
+      if (!synth) return;
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'pt-BR';
+      utterance.rate = 1;
+      utterance.volume = 1;
+      synth.speak(utterance);
+    }
+
+    function showNext() {
+      if (idx > 0) {
+        slides[idx - 1].classList.remove('active');
+      }
+      if (idx < slides.length) {
+        slides[idx].classList.add('active');
+        speak(texts[idx]);
+        setTimeout(() => { idx++; showNext(); }, durations[idx]);
+      }
+    }
+
+    // start playback after load
+    window.onload = () => {
+      speak(texts[0]);
+      setTimeout(() => { idx = 1; showNext(); }, durations[0]);
+    };
+  </script>
+</body>
+</html>
